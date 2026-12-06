@@ -4,6 +4,7 @@ Each `.cs` file is a separate, independently runnable file-based app:
 
 | File | Feature |
 | --- | --- |
+| [ExtensionIndexerRegisterMap.cs](./ExtensionIndexerRegisterMap.cs) | Extension indexer for reading and writing registers by address |
 | [UnionTypes.cs](./UnionTypes.cs) | Native unions with `Option<T>` (`Some`/`None`) and `Result<T>` (`Ok`/`Error`), plus exhaustive matching |
 | [SensorResultUnion.cs](./SensorResultUnion.cs) | A sensor-reading result union with exhaustive handling for valid, offline, and invalid readings |
 | [ClosedHierarchies.cs](./ClosedHierarchies.cs) | Closed record hierarchy with exhaustive switch matching |
@@ -17,6 +18,7 @@ Each `.cs` file is a separate, independently runnable file-based app:
 Install the .NET 11 SDK. On Linux or macOS, each source file is executable directly:
 
 ```bash
+./ExtensionIndexerRegisterMap.cs
 ./UnionTypes.cs
 ./SensorResultUnion.cs
 ./ClosedHierarchies.cs
