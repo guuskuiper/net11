@@ -4,7 +4,15 @@
 #:property AllowUnsafeBlocks=true
 #:property Features=$(Features);updated-memory-safety-rules
 
+using System.Runtime.CompilerServices;
+
 int[] samples = [18, 20, 22];
+
+// Unsafe.Add skips bounds checks; the updated rules require an unsafe call site.
+unsafe
+{
+    Console.WriteLine($"Second sample: {Unsafe.Add(ref samples[0], 1)}");
+}
 
 // Updated rules allow pointer setup, pinning, and the call in safe code.
 fixed (int* first = samples)

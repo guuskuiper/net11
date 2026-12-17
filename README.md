@@ -39,9 +39,10 @@ The files use `#!/usr/bin/env dotnet` and have executable permissions. On other 
 | Declare and pin a pointer | Requires an `unsafe` context | Allowed outside `unsafe` |
 | Declare a method with a pointer parameter | Mark the method `unsafe` | The method itself can remain safe |
 | Call `Sum` | Inside the method-wide `unsafe` context | No unsafe context needed |
+| Call `Unsafe.Add` | Allowed without an `unsafe` context | Requires an `unsafe` context because the API is marked as unsafe |
 | Dereference or index a pointer | Allowed in an `unsafe` method body | Still requires an explicit `unsafe` context |
 
-Run [UnsafeTraditional.cs](./UnsafeTraditional.cs) and [UnsafeUpdatedRules.cs](./UnsafeUpdatedRules.cs) to compare the same pointer-summing example directly. In the updated version, pointer setup, pinning, and calling `Sum` are outside `unsafe`; only the pointer dereference is inside an `unsafe` block. The updated rules are enabled with the preview language version and the `updated-memory-safety-rules` compiler feature.
+Run [UnsafeTraditional.cs](./UnsafeTraditional.cs) and [UnsafeUpdatedRules.cs](./UnsafeUpdatedRules.cs) to compare the same examples directly. Both use `Unsafe.Add` to read the second element: the index is valid here, but the API doesn't perform bounds checks. Under the original rules this call compiles outside an `unsafe` block; the updated rules require one. In the updated pointer-summing example, pointer setup, pinning, and calling `Sum` are outside `unsafe`; the pointer dereference is inside an `unsafe` block. The updated rules are enabled with the preview language version and the `updated-memory-safety-rules` compiler feature.
 
 For async, run [RuntimeAsyncTraditional.cs](./RuntimeAsyncTraditional.cs) and [RuntimeAsync.cs](./RuntimeAsync.cs) with the same call chain; the latter opts into Runtime Async with `runtime-async=on`. No project file or additional package is needed.
 
